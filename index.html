@@ -87,9 +87,11 @@
     color:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow);text-align:center;
   }
   .contact-box h2{font-size:clamp(19px,4vw,23px);font-weight:800}
+  .phone-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:2px 0 14px}
+  .phone-label{font-family:"Cairo";font-weight:800;font-size:clamp(17px,4vw,20px);color:#fff}
   .contact-box .phone-num{
     display:inline-block;direction:ltr;font-family:"Cairo";font-weight:900;
-    font-size:clamp(24px,6vw,32px);letter-spacing:1px;color:#f3cf8f;line-height:1.4;margin:2px 0 14px;
+    font-size:clamp(24px,6vw,32px);letter-spacing:1px;color:#f3cf8f;line-height:1.4;
   }
   .contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(min-width:640px){.contact-btns{grid-template-columns:repeat(3,1fr)}}
@@ -284,6 +286,11 @@
   /* Interactive assessment + appointment */
   .act.assess{grid-column:1/-1;background:linear-gradient(150deg,#b57a24,var(--sand));color:#fff;border-color:transparent}
   .act.assess small{color:rgba(255,255,255,.9)}
+  .act .cta-now{
+    background:#fff;color:#8a5a16;border-radius:999px;padding:5px 22px;
+    font-family:"Cairo";font-weight:900;font-size:18px;line-height:1.5;
+    box-shadow:0 4px 14px rgba(0,0,0,.22);
+  }
   .act.appt{background:var(--surface);border:2px solid var(--sand);color:var(--ink)}
   @media(min-width:640px){.act.assess{grid-column:auto}}
   #assessment[hidden]{display:none}
@@ -412,7 +419,7 @@
   <nav class="actions" aria-label="روابط سريعة">
     <a class="act books" href="#books"><span class="ic">📚</span>مؤلفاتي<small>إصداراتي العلمية والتعليمية</small></a>
     <a class="act rec" href="#recommendations"><span class="ic">⭐</span>توصيات أولياء الأمور<small>اكتب توصيتك وملحوظتك</small></a>
-    <a class="act assess" id="assessTile" href="#assessment" aria-controls="assessment" aria-expanded="false"><span class="ic">🧩</span>تقييم تفاعلي لطفلك<small>دوس هنا واختر: اضطرابات النطق، التوحد، أو الأكاديمي — نتيجة مفصلة لكل مجال</small></a>
+    <a class="act assess" id="assessTile" href="#assessment" aria-controls="assessment" aria-expanded="false"><span class="ic">🧩</span><span class="cta-now">قيّم طفلك الآن</span>تقييم تفاعلي لطفلك<small>دوس هنا واختر: اضطرابات النطق، التوحد، أو الأكاديمي — نتيجة مفصلة لكل مجال</small></a>
     <button type="button" class="act appt" data-book><span class="ic">📅</span>تحديد موعد<small>احجز تقييماً أو جلسة عبر واتساب</small></button>
     <a class="act" href="CV-ATS-Mostafa-Hamed-Amin.pdf" download="CV-ATS-Mostafa-Hamed-Amin.pdf" type="application/pdf"><span class="ic">📄</span>السيرة الذاتية<small>تحميل ملف PDF</small></a>
     <a class="act" href="certificates-mostafa-hamed-amin.pdf" download="certificates-mostafa-hamed-amin.pdf" type="application/pdf"><span class="ic">🏅</span>ملف الشهادات<small>الشهادات المتخصصة</small></a>
@@ -422,7 +429,10 @@
 
   <div class="contact-box">
     <h2>للتواصل المباشر</h2>
-    <a class="phone-num" href="tel:+966543413246" dir="ltr">+966 54 341 3246</a>
+    <div class="phone-row">
+      <span class="phone-label">للحجز والاستفسار</span>
+      <a class="phone-num" href="tel:+966543413246" dir="ltr">+966 54 341 3246</a>
+    </div>
     <div class="contact-btns">
       <a class="cbtn" href="tel:+966543413246">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
