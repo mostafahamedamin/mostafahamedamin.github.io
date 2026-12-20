@@ -269,7 +269,24 @@
   @media (prefers-color-scheme: dark){.domain h3{color:#7fd0d8}}
   .q{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
   .q p{font-size:15.5px;margin-bottom:10px}
-  .q .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .q .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  @media(min-width:640px){.q .opts{grid-template-columns:repeat(4,1fr)}}
+.assess-choices{display:grid;gap:12px;margin-bottom:18px}
+  @media(min-width:640px){.assess-choices{grid-template-columns:repeat(3,1fr)}}
+  .assess-choice{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:18px 16px;min-height:96px;cursor:pointer;text-align:right;font:inherit;color:var(--ink);box-shadow:var(--shadow)}
+  .assess-choice b{display:block;font-family:"Cairo";font-size:18px;font-weight:900;color:var(--teal);margin-bottom:5px}
+  @media (prefers-color-scheme: dark){.assess-choice b{color:#7fd0d8}}
+  .assess-choice span{color:var(--muted);font-size:14px;line-height:1.65;display:block}
+  .assess-choice.sel{border-color:var(--sand);background:var(--sand-soft)}
+  .detail-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .detail-box h4{font-family:"Cairo";font-size:17px;font-weight:800;color:var(--teal);margin-bottom:8px}
+  @media (prefers-color-scheme: dark){.detail-box h4{color:#7fd0d8}}
+  .detail-box ul{padding-right:20px}
+  .detail-box li{margin:4px 0;font-size:15px}
+  .score-items{font-size:14px;color:var(--muted);margin-top:6px}
+  .score-goals{font-size:14.5px;margin-top:8px;background:var(--sand-soft);border-radius:10px;padding:10px 14px}
+  .score-goals b{font-family:"Cairo"}
+  .score-goals ul{padding-right:18px}
   .opt{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:"Cairo";font-weight:700;font-size:15px;cursor:pointer;padding:8px 4px}
   .opt.sel{background:var(--teal);border-color:var(--teal);color:#fff}
   .assess-actions{display:grid;gap:12px;margin-top:20px}
@@ -317,6 +334,12 @@
   .pdf-score p{color:#52707a;font-size:14px}
   .pdf-reco{background:#e2efee;border-radius:14px;padding:16px 20px;font-size:16.5px;margin:20px 0 14px}
   .pdf-appt{background:#f7ecd9;border:1.5px solid #c98a2d;border-radius:14px;padding:14px 20px;font-size:16.5px;margin-bottom:14px}
+  .pdf-h{font-family:"Cairo",sans-serif;font-size:20px;font-weight:900;color:#0c5b63;margin:20px 0 8px}
+  .pdf-box{background:#eef5f4;border:1px solid #d9e5e3;border-radius:14px;padding:14px 20px;margin-bottom:14px;font-size:15.5px}
+  .pdf-box ul{padding-right:20px}
+  .pdf-box li{margin:3px 0}
+  .pdf-goals{background:#fdf6e9;border-radius:10px;padding:10px 16px;margin:6px 0 4px;font-size:14.5px}
+  .pdf-goals ul{padding-right:18px}
   .pdf-warn{background:#fdf6e9;border:1px solid #c98a2d;border-radius:12px;padding:12px 16px;font-size:14.5px}
   .pdf-foot{margin-top:24px;padding-top:16px;border-top:2px solid #d9e5e3;text-align:center;color:#52707a;font-size:15px}
   .pdf-foot b{font-family:"Cairo",sans-serif;color:#0c5b63}
@@ -358,7 +381,7 @@
   <nav class="actions" aria-label="روابط سريعة">
     <a class="act books" href="#books"><span class="ic">📚</span>مؤلفاتي<small>إصداراتي العلمية والتعليمية</small></a>
     <a class="act rec" href="#recommendations"><span class="ic">⭐</span>توصيات أولياء الأمور<small>اكتب توصيتك وملحوظتك</small></a>
-    <a class="act assess" id="assessTile" href="#assessment" aria-controls="assessment" aria-expanded="false"><span class="ic">🧩</span>تقييم تفاعلي لطفلك<small>دوس هنا لفتح التقييم — أسئلة بالدوس ونتيجة مبدئية لكل مجال</small></a>
+    <a class="act assess" id="assessTile" href="#assessment" aria-controls="assessment" aria-expanded="false"><span class="ic">🧩</span>تقييم تفاعلي لطفلك<small>دوس هنا واختر: اضطرابات النطق، التوحد، أو الأكاديمي — نتيجة مفصلة لكل مجال</small></a>
     <button type="button" class="act appt" data-book><span class="ic">📅</span>تحديد موعد<small>احجز تقييماً أو جلسة عبر واتساب</small></button>
     <a class="act" href="CV-ATS-Mostafa-Hamed-Amin.pdf" download="CV-ATS-Mostafa-Hamed-Amin.pdf" type="application/pdf"><span class="ic">📄</span>السيرة الذاتية<small>تحميل ملف PDF</small></a>
     <a class="act" href="certificates-mostafa-hamed-amin.pdf" download="certificates-mostafa-hamed-amin.pdf" type="application/pdf"><span class="ic">🏅</span>ملف الشهادات<small>الشهادات المتخصصة</small></a>
@@ -443,10 +466,13 @@
 
   <section id="assessment" hidden>
     <div class="sec-title"><h2 id="assessHeading" tabindex="-1">تقييم تفاعلي لطفلك</h2><button type="button" class="assess-close" id="asHide">إخفاء التقييم ✕</button></div>
-    <p class="assess-intro">أجب بالدوس عن كل سؤال بما تلاحظه على طفلك في حياته اليومية، وستظهر لك نتيجة مبدئية لكل مجال:
-       اللغة الاستقبالية، واللغة التعبيرية والطلب والحوار، والنطق وأبراكسيا الكلام، والانتباه والذاكرة السمعية، والمهارات الاجتماعية والسلوك، والاستقلالية.</p>
-    <p class="assess-warn"><b>تنبيه مهم:</b> هذه نتيجة مبدئية إرشادية لولي الأمر فقط، وليست تشخيصاً، ولا تغني أبداً عن تقييم متخصص مباشر للطفل.</p>
-    <div class="card">
+    <p class="assess-intro">اختر بالدوس التقييم المناسب لطفلك من التقييمات الثلاثة، وكل تقييم مفصّل بأسئلته ومجالاته ونتيجته الخاصة:
+       تقييم اضطرابات النطق، وتقييم التوحد، والتقييم الأكاديمي. وكل تقييم مفصّل بمجالاته (8 أسئلة لكل مجال)، ومبني أيضاً على مفاهيم تحليل السلوك التطبيقي ABA في الأسئلة والأهداف،
+       تجيب عنها بما تلاحظه على طفلك في حياته اليومية (دائماً / أحياناً / نادراً / لا يحدث)،
+       وتظهر لك صورة مفصلة لحالة طفلك: نقاط قوته، والمجالات المحتاجة شغل مرتبة بالأولوية، وأهداف مقترحة أولية لكل مجال.</p>
+    <p class="assess-warn"><b>تنبيه مهم:</b> هذه نتائج مبدئية إرشادية لولي الأمر فقط، وليست تشخيصاً — وتقييم التوحد هنا وصف مبدئي للمؤشرات والمهارات فقط دون أي تشخيص — ولا تغني أبداً عن تقييم متخصص مباشر للطفل.</p>
+    <div class="assess-choices" id="asChoices" role="radiogroup" aria-label="اختر نوع التقييم"></div>
+    <div class="card" id="asBody" hidden>
       <form id="assessForm" novalidate>
         <div class="rec-row">
           <div class="field"><label for="asParent">اسم ولي الأمر</label><input id="asParent" type="text" autocomplete="name" placeholder="مثال: أبو محمد" /></div>
@@ -458,7 +484,7 @@
             <select id="asAge"><option value="">اختر العمر</option><option>أقل من سنتين</option><option>سنتان</option><option>3 سنوات</option><option>4 سنوات</option><option>5 سنوات</option><option>6 سنوات</option><option>7 سنوات</option><option>8 سنوات</option><option>9 سنوات</option><option>10 سنوات فأكثر</option></select>
           </div>
         </div>
-        <div class="assess-progress" style="margin-top:18px"><span id="asProgressText">أجبت عن 0 من 24 سؤالاً</span><div class="assess-bar"><i id="asProgressBar"></i></div></div>
+        <div class="assess-progress" style="margin-top:18px"><span id="asProgressText">أجبت عن 0 سؤال</span><div class="assess-bar"><i id="asProgressBar"></i></div></div>
         <div id="asQuestions"></div>
         <div class="assess-actions">
           <button type="button" class="big-btn primary" id="asShow">عرض نتيجة التقييم</button>
@@ -469,7 +495,10 @@
       <div class="result" id="asResult" hidden>
         <h3 id="asResultTitle">نتيجة التقييم المبدئية</h3>
         <p class="score-desc" id="asOverall"></p>
-        <div id="asScores"></div>
+        <div class="detail-box"><h4>ملخص حالة الطفل</h4><p id="asSummary"></p><ul id="asPatterns"></ul></div>
+        <div class="detail-box"><h4>نقاط القوة</h4><ul id="asStrengths"></ul></div>
+        <div class="detail-box"><h4>المجالات المحتاجة شغل — مرتبة بالأولوية</h4><ul id="asPriorities"></ul></div>
+        <div class="detail-box"><h4>وصف كل مجال والأهداف المقترحة الأولية</h4><div id="asScores"></div></div>
         <div class="reco-box" id="asReco"></div>
         <p class="reco-box" id="asApptNote" hidden></p>
         <p class="assess-warn"><b>تنبيه:</b> هذه النتيجة مبدئية وإرشادية فقط وليست تشخيصاً، ولا تغني عن تقييم متخصص مباشر. الخطوة الأهم هي جلسة تقييم يرى فيها الأخصائي طفلك بنفسه.</p>
@@ -961,7 +990,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function(){
-  var API='https://mostafa-hamed-amin.netlify.apphttps://mostafa-hamed-amin.netlify.app/.netlify/functions/assessments';
+  var API='https://mostafa-hamed-amin.netlify.app/.netlify/functions/assessments';
   var WA='966543413246';
   /* Assessment stays hidden until the parent taps its tile. */
   var assessTile=document.getElementById('assessTile');
@@ -985,73 +1014,164 @@
     assessTile.focus({preventScroll:true});
   });
   if(window.location.hash==='#assessment') showAssessment(false);
-  var DOMAINS=[
-    {name:'اللغة الاستقبالية (الفهم)',qs:['يستجيب لاسمه عندما تناديه','يفهم أوامر بسيطة مثل: هات، تعال، اجلس','يشير إلى أشياء مألوفة عندما تسميها له (باب، كوب، سيارة)','يفهم كلمات المكان مثل: فوق، تحت، جنب']},
-    {name:'اللغة التعبيرية والطلب والحوار',qs:['يطلب ما يريده بالكلام بدل الصراخ أو شدّ يدك','يسمّي الأشياء والصور المألوفة بنفسه','يكوّن جملة من كلمتين أو أكثر (مثل: عايز ماء)','يجيب عن أسئلة بسيطة ويتحاور معك بجمل قصيرة']},
-    {name:'النطق وأبراكسيا الكلام',qs:['كلامه مفهوم لمن لا يعرفه من قبل','ينطق أصوات الكلمات دون حذف أو تبديل كثير','يقلّد الأصوات والمقاطع والكلمات عندما يسمعها','ينطق الكلمة بنفس الطريقة كل مرة، دون تردد أو بحث واضح عن حركة الفم']},
-    {name:'الانتباه والذاكرة السمعية',qs:['ينتبه للعبة أو نشاط عدة دقائق دون تشتت سريع','يتذكر تعليمة من خطوتين وينفذها (مثل: هات الكوب وحطه على الطاولة)','يلاحظ الفرق بين صورتين أو شيئين متشابهين','يكمل النشاط الذي بدأه حتى النهاية']},
-    {name:'المهارات الاجتماعية والسلوك',qs:['ينظر إليك وينتبه عندما تكلمه','يلعب أو يتفاعل مع الأطفال الآخرين','ينتظر دوره ويتقبل قواعد بسيطة في اللعب','يعبّر عن غضبه أو احتياجه دون صراخ أو ضرب في الغالب']},
-    {name:'الاستقلالية والعناية بالنفس',qs:['يأكل ويشرب بنفسه','يلبس ويخلع ملابسه وحده أو بمساعدة بسيطة','يدخل الحمام ويغسل يديه بنفسه أو بمساعدة بسيطة','يرتّب أغراضه أو ألعابه بعد اللعب']}
+  var ASSESSMENTS=[
+   {id:'speech',name:'تقييم اضطرابات النطق',desc:'وضوح النطق والأصوات وأبراكسيا الكلام والطلاقة والصوت',domains:[
+    {name:'وضوح النطق وإنتاج الأصوات',focus:'وضوح كلام الطفل وسلامة نطق الأصوات داخل الكلمات',
+     qs:['كلامه مفهوم لمن لا يعرفه من قبل','ينطق الأصوات الأولى في الكلمات بوضوح','ينطق الأصوات الأخيرة في الكلمات دون حذفها','ينطق الكلمات دون تبديل صوت بصوت آخر كثيراً','ينطق كلمات من مقطعين بوضوح','ينطق كلمات أطول (ثلاثة مقاطع فأكثر) بوضوح مقبول','يُفهم كلامه وهو يتكلم بجمل كاملة','يصحّح نطقه أو يعيد الكلمة أوضح إذا لم يُفهم'],
+     goals:['نطق الأصوات المستهدفة منفردة ثم داخل مقاطع وكلمات','تقليل حذف الأصوات الأخيرة وتبديلها في الكلمات اليومية','رفع وضوح الكلام في الجمل حتى يفهمه من لا يعرفه']},
+    {name:'أبراكسيا الكلام والتخطيط الحركي',focus:'قدرة الطفل على تخطيط حركات الفم وتنفيذها بثبات أثناء الكلام',
+     qs:['يقلّد الأصوات والمقاطع عندما يسمعها','يقلّد كلمات جديدة لم يقلها من قبل','ينطق الكلمة بنفس الطريقة كل مرة','يتكلم دون تردد أو بحث واضح عن حركة الفم قبل النطق','ينتقل بين المقاطع داخل الكلمة بسلاسة','ينطق الكلمات الطويلة دون تفكيكها مقطعاً مقطعاً','يتكلم بإيقاع طبيعي دون توقفات غير معتادة','تتحسن دقة نطقه مع التكرار والتدريب في الجلسة نفسها'],
+     goals:['تقليد المقاطع والكلمات بثبات في كل مرة دون بحث عن حركة الفم','الانتقال السلس بين المقاطع داخل كلمات من مقطعين ثم ثلاثة','بناء سلاسل تنغيم وكلمات مصورة من مقطع واحد بلا «ال» ثم التدرج للجمل']},
+    {name:'الطلاقة والصوت والتنغيم',focus:'سلاسة الكلام وجودة الصوت واستخدام التنغيم المناسب',
+     qs:['يتكلم دون تكرار كثير لأول صوت أو مقطع في الكلمة','يتكلم دون إطالة غير طبيعية للأصوات','يتكلم دون توقفات طويلة بحثاً عن الكلمة','صوته واضح وليس مبحوحاً أو مجهداً في الغالب','يتحكم في علو صوته بما يناسب المكان','يستخدم تنغيماً مناسباً للسؤال والتعجب والطلب','يتنفس بشكل طبيعي أثناء الكلام دون انقطاع متكرر','يتكلم بثقة أمام الآخرين دون تجنّب للكلام'],
+     goals:['الكلام بجمل قصيرة بطلاقة دون تكرار أو توقفات طويلة','التحكم في علو الصوت وتنغيمه حسب الموقف','تقليل إجهاد الصوت وبناء عادات صوتية سليمة']},
+    {name:'التمييز السمعي والفهم المصاحب للنطق',focus:'تمييز الطفل للأصوات المتشابهة وفهمه لما يسمعه',
+     qs:['يميّز بين الكلمات المتشابهة في النطق (مثل: باب/تاب)','ينتبه للفرق بين صوتين قريبين عندما يسمعهما','يستجيب لاسمه ويلتفت عندما تناديه','يفهم أوامر بسيطة مثل: هات، تعال، اجلس','يشير إلى أشياء مألوفة عندما تسميها له','يفهم أسئلة بسيطة ويرد عليها','يتذكر كلمات سمعها ويعيدها بترتيبها','يلاحظ خطأ نطق غيره أو يضحك عليه أحياناً'],
+     goals:['التمييز السمعي بين الأصوات المتقاربة داخل كلمات مصورة','فهم الأوامر والأسئلة البسيطة والرد عليها بثبات','تقوية الذاكرة السمعية للكلمات والمقاطع المتسلسلة']}
+   ]},
+   {id:'autism',name:'تقييم التوحد',desc:'وصف مبدئي للمؤشرات والمهارات دون تشخيص، بمفاهيم ABA: الطلب Mand والتسمية Tact والتقليد والاستجابة للتعليمات واللعب والسلوك',domains:[
+    {name:'الطلب Mand والتسمية Tact',focus:'طلب الطفل لما يريده (Mand) وتسميته للأشياء والأفعال (Tact) بكلماته الخاصة',
+     qs:['يطلب ما يريده بالكلام بدل الصراخ أو شدّ يدك (طلب Mand)','يطلب المساعدة بالكلام عندما يحتاجها','يطلب شيئاً غير موجود أمامه أو بعيداً عنه','يسمّي الأشياء والصور المألوفة بنفسه (تسمية Tact)','يسمّي الأفعال في الصور (يأكل، يلعب، ينام)','يكوّن جملة طلب من كلمتين أو أكثر (عايز ماء، افتح الباب)','يجيب عن أسئلة بسيطة بجملة قصيرة','يعبّر بكلماته الخاصة دون الاعتماد على ترديد كلام الآخرين'],
+     goals:['هدف ABA أولي: أن يطلب الطفل ما يريده بجملة من كلمتين (Mand) في 8 من 10 محاولات دون تلقين','هدف ABA أولي: أن يسمّي الطفل 10 صور من مجموعات مختلفة (Tact) عند سؤاله «إيه ده؟»','تقليل التلقين تدريجياً مع تعزيز فوري لكل طلب أو تسمية صحيحة']},
+    {name:'التقليد والاستجابة للتعليمات',focus:'تقليد الطفل للحركات والأصوات واستجابته للتعليمات (Listener Responding)',
+     qs:['يقلّد حركات بسيطة عندما يراها (تصفيق، رفع يد)','يقلّد أفعالاً بأدوات أثناء اللعب (يدفع سيارة، يطعم دمية)','يقلّد الأصوات والمقاطع والكلمات عندما يسمعها','يستجيب لاسمه ويلتفت عندما تناديه','ينفّذ تعليمة من خطوة واحدة (هات، اجلس، تعال)','ينفّذ تعليمة من خطوتين متتاليتين','يفهم كلمات المكان مثل: فوق، تحت، جنب','يجلس وينتبه لتعليمة قصيرة حتى ينفذها'],
+     goals:['هدف ABA أولي: أن يقلّد الطفل 5 حركات وأفعال لعب عند طلب «اعمل زيي» في 8 من 10 محاولات','هدف ABA أولي: أن ينفّذ تعليمة من خطوة ثم خطوتين دون مساعدة جسدية','الاستجابة للاسم في مواقف وأماكن مختلفة مع تعزيز فوري']},
+    {name:'اللعب والمهارات الاجتماعية',focus:'تواصل الطفل البصري ولعبه التبادلي ومشاركته مع الآخرين',
+     qs:['ينظر إليك وينتبه عندما تكلمه','يشاركك الانتباه لشيء يراه (يشير له وينظر إليك)','يبتسم أو يتفاعل عندما تلعب معه','يلعب أو يتفاعل مع الأطفال الآخرين','ينتظر دوره في اللعب أو الكلام','يشارك ألعابه أو يتبادلها مع غيره','يلعب لعباً تخيلياً بسيطاً (يطعم دمية، يكلم في تليفون لعبة)','يستخدم الألعاب في غرضها المعتاد أثناء اللعب'],
+     goals:['هدف ABA أولي: تواصل بصري وانتباه مشترك أثناء اللعب في أغلب المحاولات','هدف ABA أولي: أن ينتظر دوره ويتبادل لعبة مع طفل آخر بمساعدة تقل تدريجياً','تنمية اللعب التخيلي البسيط بخطوات قصيرة ومعززات محببة']},
+    {name:'السلوكيات تحتاج تعديل والروتين',focus:'مرونة الطفل وتعبيره عن احتياجه بهدوء بدل السلوكيات الصعبة، وما يحدث قبل السلوك وبعده',
+     qs:['يعبّر عن غضبه أو احتياجه دون صراخ أو ضرب في الغالب','يطلب استراحة أو مساعدة بالكلام بدل الانسحاب أو الصراخ','يتقبّل كلمة «لا» أو الانتظار دون انهيار طويل','يتقبّل تغييراً بسيطاً في الروتين دون انزعاج شديد','ينتقل من نشاط لآخر دون رفض أو انهيار طويل','يلعب بألعاب وأنشطة متنوعة لا بنشاط واحد فقط','يهدأ بعد الانزعاج في وقت معقول بمساعدة بسيطة','يتقبّل الأماكن والأشخاص الجدد تدريجياً'],
+     goals:['هدف ABA أولي: تعليم بديل وظيفي للسلوك الصعب — أن يطلب بالكلام أو الإشارة بدل الصراخ','هدف ABA أولي: أن يتقبّل الانتظار وكلمة «لا» لوقت يزيد تدريجياً مع تعزيز الهدوء','ملاحظة ما يحدث قبل السلوك وبعده لتحديد وظيفته وخطة تعديله في الجلسة المباشرة']},
+    {name:'الانتباه والاستقلالية والعناية بالنفس',focus:'تركيز الطفل وإكماله للأنشطة واعتماده على نفسه في مهارات الحياة اليومية',
+     qs:['ينتبه للعبة أو نشاط عدة دقائق دون تشتت سريع','يكمل النشاط الذي بدأه حتى النهاية','يلاحظ الفرق بين صورتين أو شيئين متشابهين','يأكل ويشرب بنفسه','يلبس ويخلع ملابسه وحده أو بمساعدة بسيطة','يدخل الحمام ويغسل يديه بنفسه أو بمساعدة بسيطة','يرتّب أغراضه أو ألعابه بعد اللعب','يطلب حاجته الأساسية (الحمام، الماء) في وقتها'],
+     goals:['هدف ABA أولي: إطالة مدة الانتباه وإكمال النشاط حتى النهاية بجدول تعزيز واضح','هدف ABA أولي: إتقان خطوات العناية بالنفس خطوة خطوة (تحليل مهمة) بمساعدة تقل تدريجياً','ترتيب الألعاب والأغراض بعد الانتهاء كعادة يومية معززة']}
+   ]},
+   {id:'academic',name:'التقييم الأكاديمي',desc:'القراءة والكتابة والإملاء والرياضيات ومهارات الدراسة والانتباه',domains:[
+    {name:'القراءة وفهم المقروء',focus:'قراءة الطفل للحروف والكلمات والجمل وفهمه لما يقرأ',
+     qs:['يعرف أصوات الحروف وأشكالها','يدمج المقاطع ويقرأ كلمة من ثلاثة حروف','يقرأ كلمات بالمد والسكون والشدة والتنوين','يقرأ كلمات أطول من أربعة حروف فأكثر','يقرأ جملة قصيرة بطلاقة مقبولة','يفهم ما قرأه ويجيب عن سؤال عنه','يميز بين الحروف المتشابهة شكلاً أو صوتاً','يقرأ دون حذف أو تبديل حروف كثيراً'],
+     goals:['إتقان أصوات الحروف وأشكالها والتمييز بين المتشابه منها','دمج المقاطع وقراءة كلمات ثلاثية ثم أطول بطلاقة','قراءة جمل قصيرة مع فهم المقروء والإجابة عنه']},
+    {name:'الكتابة والإملاء',focus:'كتابة الطفل للحروف والكلمات وإملاؤه وخطه',
+     qs:['يكتب الحروف بأشكالها الصحيحة في أول الكلمة ووسطها وآخرها','ينسخ كلمات وجملاً قصيرة بدقة','يكتب كلمات تُملَى عليه دون أخطاء كثيرة','يميز في الكتابة بين التاء المربوطة والهاء','يكتب ال الشمسية والقمرية بشكل صحيح','خطه مقروء وحجم حروفه متناسق','يكتب جملة من عنده تعبّر عن صورة أو فكرة','يراجع كتابته ويصحّح أخطاءه بنفسه أحياناً'],
+     goals:['كتابة الحروف بأشكالها ومواضعها الصحيحة','إملاء كلمات بالمد والشدة والتنوين وال الشمسية والقمرية','كتابة جمل قصيرة من عنده بخط مقروء']},
+    {name:'الرياضيات والحساب',focus:'عدّ الطفل وفهمه للأعداد والعمليات الحسابية وحل المسائل',
+     qs:['يعدّ الأشياء ويرتّبها ويكتب العدد الصحيح','يعرف القيمة المكانية (آحاد وعشرات ومئات)','يجمع ويطرح أعداداً صغيرة دون مساعدة','يجمع ويطرح بالألوف أو أعداداً أكبر حسب عمره','يفهم الضرب والقسمة البسيطة حسب عمره','يتعامل مع الكسور البسيطة حسب عمره','يحل مسألة لفظية قصيرة ويفهم المطلوب منها','يرتّب الأعداد ويقارن بينها (أكبر/أصغر)'],
+     goals:['العدّ والترتيب وكتابة ناتج الجمع والطرح الصغير بثبات','فهم القيمة المكانية والجمع والطرح بأعداد أكبر','حل مسائل لفظية قصيرة بخطوات واضحة']},
+    {name:'الانتباه ومهارات الدراسة والاستقلالية الأكاديمية',focus:'تركيز الطفل في المذاكرة وتنظيمه لأدواته وإكماله لواجباته',
+     qs:['ينتبه للدرس أو الواجب مدة مناسبة لعمره','يكمل واجبه حتى النهاية دون تذكير متكرر','يتذكر تعليمة من خطوتين وينفذها','يلاحظ الفرق والتفاصيل في الصور والكلمات','يرتّب حقيبته وأدواته بنفسه','يبدأ المذاكرة في وقتها دون مماطلة طويلة','يتحقق من إجاباته قبل تسليم الواجب','يتعامل مع الخطأ بهدوء ويحاول مرة أخرى'],
+     goals:['إطالة مدة الانتباه وإكمال الواجب حتى النهاية','تنظيم الحقيبة والأدوات وبدء المذاكرة باستقلالية','مراجعة الإجابات وتصحيح الأخطاء قبل التسليم']}
+   ]}
   ];
-  var OPTS=[{t:'دائماً',v:2},{t:'أحياناً',v:1},{t:'نادراً',v:0}];
+  var current=ASSESSMENTS[0];
+  var DOMAINS=current.domains;
+  var OPTS=[{t:'دائماً',v:3},{t:'أحياناً',v:2},{t:'نادراً',v:1},{t:'لا يحدث',v:0}];
   var answers={}; /* "d-q" -> value */
   var lastResult=null; /* {scores:{}, overall, reco, answersPayload} */
   var lastAppointment=null; /* {day, time, type} chosen after the result, if any */
   var box=document.getElementById('asQuestions');
-  DOMAINS.forEach(function(d,di){
-    var sec=document.createElement('div'); sec.className='domain';
-    var h=document.createElement('h3'); h.textContent=(di+1)+'. '+d.name; sec.appendChild(h);
-    d.qs.forEach(function(q,qi){
-      var wrap=document.createElement('div'); wrap.className='q';
-      var p=document.createElement('p'); p.textContent=q; wrap.appendChild(p);
-      var opts=document.createElement('div'); opts.className='opts'; opts.setAttribute('role','radiogroup'); opts.setAttribute('aria-label',q);
-      OPTS.forEach(function(o){
-        var b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=o.t;
-        b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
-        b.addEventListener('click',function(){
-          answers[di+'-'+qi]=o.v;
-          Array.prototype.forEach.call(opts.children,function(c){c.classList.remove('sel');c.setAttribute('aria-checked','false');});
-          b.classList.add('sel'); b.setAttribute('aria-checked','true');
-          progress();
-        });
-        opts.appendChild(b);
-      });
-      wrap.appendChild(opts); sec.appendChild(wrap);
-    });
-    box.appendChild(sec);
-  });
-  var total=24;
+  var total=32; /* updated per assessment in renderQuestions */
   function progress(){
     var n=Object.keys(answers).length;
-    document.getElementById('asProgressText').textContent='أجبت عن '+n+' من '+total+' سؤالاً';
+    document.getElementById('asProgressText').textContent=current.name+': أجبت عن '+n+' من '+total+' سؤالاً';
     document.getElementById('asProgressBar').style.width=Math.round(n/total*100)+'%';
   }
-  progress();
+  function renderQuestions(){
+    total=DOMAINS.length*8;
+    box.textContent='';
+    DOMAINS.forEach(function(d,di){
+      var sec=document.createElement('div'); sec.className='domain';
+      var h=document.createElement('h3'); h.textContent=(di+1)+'. '+d.name; sec.appendChild(h);
+      d.qs.forEach(function(q,qi){
+        var wrap=document.createElement('div'); wrap.className='q';
+        var p=document.createElement('p'); p.textContent=q; wrap.appendChild(p);
+        var opts=document.createElement('div'); opts.className='opts'; opts.setAttribute('role','radiogroup'); opts.setAttribute('aria-label',q);
+        OPTS.forEach(function(o){
+          var b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=o.t;
+          b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
+          b.addEventListener('click',function(){
+            answers[di+'-'+qi]=o.v;
+            Array.prototype.forEach.call(opts.children,function(c){c.classList.remove('sel');c.setAttribute('aria-checked','false');});
+            b.classList.add('sel'); b.setAttribute('aria-checked','true');
+            progress();
+          });
+          opts.appendChild(b);
+        });
+        wrap.appendChild(opts); sec.appendChild(wrap);
+      });
+      box.appendChild(sec);
+    });
+    progress();
+  }
+  var choicesBox=document.getElementById('asChoices');
+  ASSESSMENTS.forEach(function(a){
+    var b=document.createElement('button'); b.type='button'; b.className='assess-choice';
+    b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
+    var t=document.createElement('b'); t.textContent=a.name; b.appendChild(t);
+    var d=document.createElement('span'); d.textContent=a.desc; b.appendChild(d);
+    b.addEventListener('click',function(){
+      current=a; DOMAINS=a.domains;
+      answers={}; lastResult=null; lastAppointment=null;
+      Array.prototype.forEach.call(choicesBox.children,function(c){c.classList.remove('sel');c.setAttribute('aria-checked','false');});
+      b.classList.add('sel'); b.setAttribute('aria-checked','true');
+      document.getElementById('asBody').hidden=false;
+      document.getElementById('asResult').hidden=true;
+      document.getElementById('asApptNote').hidden=true;
+      document.getElementById('asMsg').textContent='';
+      renderQuestions();
+      document.getElementById('asBody').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    choicesBox.appendChild(b);
+  });
   function val(id){return document.getElementById(id).value.trim();}
   function desc(pct){
     if(pct>=75) return 'نقطة قوة ظاهرة في هذا المجال، حافظوا عليها وواصلوا تنميتها.';
-    if(pct>=50) return 'مهارات موجودة لكنها تحتاج دعماً وتدريباً منتظماً لتثبت وتتطور.';
-    return 'هذا المجال يحتاج متابعة وتقييماً متخصصاً لوضع خطة مناسبة لطفلكم.';
+    if(pct>=50) return 'مهارات موجودة لكنها غير ثابتة، وتحتاج دعماً وتدريباً منتظماً لتثبت وتتطور.';
+    return 'هذا المجال يحتاج شغلاً ومتابعة، وتقييماً متخصصاً لوضع خطة مناسبة لطفلكم.';
   }
+  function band(pct){ return pct>=75?'نقطة قوة':(pct>=50?'يحتاج دعماً وتثبيتاً':'يحتاج شغلاً ومتابعة'); }
   function compute(){
-    var scores={}, payload=[];
+    var scores={}, payload=[], details=[];
     DOMAINS.forEach(function(d,di){
-      var sum=0, items=[];
+      var sum=0, items=[], strong=[], weak=[];
       d.qs.forEach(function(q,qi){
         var v=answers[di+'-'+qi]; sum+=v;
         items.push({question:q, answer:OPTS.filter(function(o){return o.v===v;})[0].t, value:v});
+        if(v===3) strong.push(q);
+        if(v<=1) weak.push(q);
       });
-      scores[d.name]=Math.round(sum/8*100);
-      payload.push({domain:d.name, score:scores[d.name], items:items});
+      var pct=Math.round(sum/24*100);
+      scores[d.name]=pct;
+      var detail={name:d.name, score:pct, band:band(pct),
+        description:'مجال '+d.focus+': '+desc(pct),
+        strengths:strong, needs:weak, goals:(pct<75?d.goals:[])};
+      details.push(detail);
+      payload.push({domain:d.name, score:pct, band:detail.band, description:detail.description,
+                    strengths:strong, needs:weak, goals:detail.goals, items:items});
     });
-    var vals=Object.keys(scores).map(function(k){return scores[k];});
+    var vals=details.map(function(d){return d.score;});
     var overall=Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
-    var sorted=Object.keys(scores).sort(function(a,b){return scores[a]-scores[b];});
-    var low=sorted.filter(function(k){return scores[k]<75;}).slice(0,2);
+    var strengths=details.filter(function(d){return d.score>=75;}).sort(function(a,b){return b.score-a.score;});
+    var priorities=details.filter(function(d){return d.score<75;}).sort(function(a,b){return a.score-b.score;});
+    var child=val('asChild')||'طفلكم';
+    var summary='الصورة العامة لـ'+child+' في هذا التقييم المبدئي: '+overall+'% — '+desc(overall)+' ';
+    if(strengths.length) summary+='أقوى ما يظهر عنده: '+strengths.map(function(d){return d.name+' ('+d.score+'%)';}).join('، ')+'. ';
+    else summary+='لا مجال وصل بعد لحد نقطة القوة (75%)، وده معناه إن الشغل هيكون على أكثر من مجال بخطة مرتبة. ';
+    if(priorities.length) summary+='وأولوية الشغل تبدأ من: '+priorities.slice(0,3).map(function(d){return d.name+' ('+d.score+'%)';}).join('، ')+'.';
+    else summary+='ومجالات هذا التقييم كلها في نطاق نقطة القوة، والهدف القادم تثبيتها والبناء عليها.';
+    var patterns=[];
+    var hi=details.slice().sort(function(a,b){return b.score-a.score;})[0];
+    var lo=details.slice().sort(function(a,b){return a.score-b.score;})[0];
+    if(hi.score-lo.score>=25) patterns.push('ملحوظة مهمة: فيه تفاوت واضح بين أقوى مجال ('+hi.name+' '+hi.score+'%) وأضعف مجال ('+lo.name+' '+lo.score+'%)، والخطة هتبني على نقطة القوة لرفع المجال الأضعف.');
+    details.filter(function(d){return d.score<50;}).forEach(function(d){
+      patterns.push('مجال '+d.name+' منخفض ('+d.score+'%) ويحتاج شغلاً ومتابعة من أول شهر في الخطة.');
+    });
+    if(current.id==='autism') patterns.push('هذا وصف مبدئي للمؤشرات والمهارات فقط وليس تشخيصاً للتوحد؛ التشخيص يحتاج تقييماً متخصصاً مباشراً ومقاييس معتمدة.');
+    patterns.push('منهجية ABA في الخطة: قياس قبلي لكل هدف، تعليم بمحاولات قصيرة واضحة، تعزيز فوري للاستجابة الصحيحة، تقليل المساعدة والتلقين تدريجياً، ثم قياس بعدي آخر الشهر.');
+    if(!patterns.length) patterns.push('لا فجوة كبيرة بين المجالات؛ الصورة متقاربة، والخطة تبني على نقاط القوة لرفع المجالات الأقل تدريجياً.');
     var reco;
-    if(!low.length) reco='توصيتنا: مهارات طفلكم في المجالات الستة تبدو جيدة في هذا التقييم المبدئي. جلسة تقييم مباشرة تؤكد الصورة وتضع أهدافاً للمرحلة القادمة.';
-    else reco='توصيتنا: ابدأوا بجلسة تقييم مباشرة، وأولوية العمل غالباً في: '+low.join('، ')+'. في الجلسة نحدد مستوى طفلكم بدقة ونضع خطة بأهداف شهرية واضحة.';
-    return {scores:scores, overall:overall, reco:reco, answersPayload:payload};
+    if(!priorities.length) reco='توصية الخطة: مهارات '+child+' في مجالات هذا التقييم تبدو جيدة في هذا التقييم المبدئي. جلسة تقييم مباشرة تؤكد الصورة وتضع أهدافاً للمرحلة القادمة، مع متابعة دورية وقياس بعدي.';
+    else reco='توصية الخطة: ابدأوا بجلسة تقييم مباشرة يرى فيها الأخصائي '+child+' بنفسه، ثم خطة شهرية بأهداف بسيطة قابلة للتحقيق تبدأ بأولوية: '+priorities.slice(0,3).map(function(d){return d.name;}).join('، ')+'، مع قياس قبلي في أول جلسة وقياس بعدي آخر الشهر ومقارنة بالشهر الذي قبله، وبأسلوب ABA: محاولات قصيرة وتعزيز فوري وتقليل المساعدة تدريجياً، وتدريب ولي الأمر على تطبيق الأهداف في البيت.';
+    return {scores:scores, overall:overall, reco:reco, summary:summary, patterns:patterns,
+            strengths:strengths, priorities:priorities, details:details, answersPayload:payload};
   }
   function formatDay(day){
     var d=new Date(day+'T12:00:00');
@@ -1065,17 +1185,26 @@
   }
   function resultText(extra, includeAppt){
     var r=lastResult, lines=[];
-    lines.push(extra||'نتيجة التقييم التفاعلي لطفلي');
+    lines.push(extra||(current.name+' — نتيجة التقييم التفاعلي المفصّل لطفلي ('+(current.domains.length*8)+' سؤالاً)'));
     if(val('asParent')) lines.push('ولي الأمر: '+val('asParent'));
     if(val('asPhone')) lines.push('رقم التليفون: '+val('asPhone'));
     lines.push('الطفل: '+val('asChild')+(val('asAge')?' — العمر: '+val('asAge'):''));
     if(r){
       lines.push('النتيجة العامة المبدئية: '+r.overall+'%');
-      Object.keys(r.scores).forEach(function(k){lines.push('- '+k+': '+r.scores[k]+'%');});
+      lines.push('ملخص الحالة: '+r.summary);
+      if(r.patterns.length) lines.push(r.patterns[0]);
+      lines.push('نقاط القوة: '+(r.strengths.length?r.strengths.map(function(d){return d.name+' '+d.score+'%';}).join('، '):'لا مجال فوق 75% بعد'));
+      lines.push('المجالات المحتاجة شغل بالأولوية:');
+      if(r.priorities.length) r.priorities.forEach(function(d,i){lines.push((i+1)+'. '+d.name+': '+d.score+'%');});
+      else lines.push('لا مجالات ضعيفة في هذا التقييم المبدئي');
+      r.priorities.slice(0,2).forEach(function(d){
+        if(d.goals.length) lines.push('أهداف أولية مقترحة — '+d.name+': '+d.goals.join('؛ '));
+      });
       lines.push(r.reco);
+      lines.push('(التفاصيل الكاملة لكل مجال في ملف PDF الذي يمكنني إرفاقه)');
     }
     if(includeAppt!==false&&lastAppointment) lines.push(appointmentText());
-    lines.push('(نتيجة مبدئية لا تغني عن تقييم متخصص)');
+    lines.push('(نتيجة مبدئية إرشادية وليست تشخيصاً، ولا تغني عن تقييم متخصص مباشر)');
     return lines.join('\n');
   }
   function save(payload){
@@ -1098,19 +1227,40 @@
     lastAppointment=null;
     document.getElementById('asApptNote').hidden=true;
     document.getElementById('asPdfMsg').textContent='';
-    document.getElementById('asResultTitle').textContent='نتيجة تقييم '+val('asChild')+' المبدئية';
+    document.getElementById('asResultTitle').textContent=current.name+' — نتيجة '+val('asChild')+' المفصلة (مبدئية)';
     document.getElementById('asOverall').textContent='النتيجة العامة: '+lastResult.overall+'% — '+desc(lastResult.overall);
+    document.getElementById('asSummary').textContent=lastResult.summary;
+    function fillList(id, items, emptyText){
+      var ul=document.getElementById(id); ul.textContent='';
+      if(!items.length){ var li=document.createElement('li'); li.textContent=emptyText; ul.appendChild(li); return; }
+      items.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
+    }
+    fillList('asPatterns', lastResult.patterns, '');
+    fillList('asStrengths',
+      lastResult.strengths.map(function(d){return d.name+': '+d.score+'%'+(d.strengths.length?' — أبرزها: '+d.strengths.slice(0,3).join('؛ '):'');}),
+      'لا مجال وصل لحد نقطة القوة (75%) في هذا التقييم، وسيُبنى الشغل على أقرب المجالات وأكثرها قابلية للتقدم.');
+    fillList('asPriorities',
+      lastResult.priorities.map(function(d,i){return (i+1)+'. '+d.name+': '+d.score+'% ('+d.band+')';}),
+      'لا مجالات محتاجة شغلاً عاجلاً في هذا التقييم المبدئي؛ الهدف تثبيت المهارات والبناء عليها.');
     var sc=document.getElementById('asScores'); sc.textContent='';
-    Object.keys(lastResult.scores).forEach(function(k){
-      var pct=lastResult.scores[k];
+    lastResult.details.forEach(function(d){
       var row=document.createElement('div'); row.className='score-row';
       var head=document.createElement('div'); head.className='score-head';
-      var nm=document.createElement('span'); nm.textContent=k;
-      var pc=document.createElement('span'); pc.className='pct'; pc.textContent=pct+'%';
+      var nm=document.createElement('span'); nm.textContent=d.name+' — '+d.band;
+      var pc=document.createElement('span'); pc.className='pct'; pc.textContent=d.score+'%';
       head.appendChild(nm); head.appendChild(pc); row.appendChild(head);
       var bar=document.createElement('div'); bar.className='score-bar';
-      var fill=document.createElement('i'); fill.style.width=pct+'%'; bar.appendChild(fill); row.appendChild(bar);
-      var d=document.createElement('p'); d.className='score-desc'; d.textContent=desc(pct); row.appendChild(d);
+      var fill=document.createElement('i'); fill.style.width=d.score+'%'; bar.appendChild(fill); row.appendChild(bar);
+      var dd=document.createElement('p'); dd.className='score-desc'; dd.textContent=d.description; row.appendChild(dd);
+      if(d.strengths.length){ var sp=document.createElement('p'); sp.className='score-items'; sp.textContent='يحدث دائماً: '+d.strengths.join('؛ ')+'.'; row.appendChild(sp); }
+      if(d.needs.length){ var np=document.createElement('p'); np.className='score-items'; np.textContent='نادراً أو لا يحدث ويحتاج متابعة: '+d.needs.join('؛ ')+'.'; row.appendChild(np); }
+      if(d.goals.length){
+        var g=document.createElement('div'); g.className='score-goals';
+        var gb=document.createElement('b'); gb.textContent='أهداف مقترحة أولية لهذا المجال:'; g.appendChild(gb);
+        var gul=document.createElement('ul');
+        d.goals.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; gul.appendChild(li); });
+        g.appendChild(gul); row.appendChild(g);
+      }
       sc.appendChild(row);
     });
     document.getElementById('asReco').textContent=lastResult.reco;
@@ -1119,7 +1269,11 @@
     res.scrollIntoView({behavior:'smooth',block:'start'});
     var saveMsg=document.getElementById('asSaveMsg');
     saveMsg.textContent='جارٍ حفظ التقييم…';
-    save({parent:val('asParent'),phone:val('asPhone'),child:val('asChild'),age:val('asAge'),
+    save({assessment:current.name,assessmentId:current.id,parent:val('asParent'),phone:val('asPhone'),child:val('asChild'),age:val('asAge'),
+          overall:lastResult.overall, summary:lastResult.summary, patterns:lastResult.patterns,
+          strengths:lastResult.strengths.map(function(d){return {domain:d.name,score:d.score};}),
+          priorities:lastResult.priorities.map(function(d){return {domain:d.name,score:d.score,goals:d.goals};}),
+          recommendation:lastResult.reco,
           scores:lastResult.scores,answers:lastResult.answersPayload})
       .then(function(r){ if(!r.ok) throw new Error('bad'); saveMsg.textContent='تم حفظ التقييم، وسيطّلع عليه مصطفى. يمكنك أيضاً إرسال النتيجة عبر واتساب بالزر أعلاه.'; })
       .catch(function(){ saveMsg.textContent='تعذّر الحفظ التلقائي حالياً، أرسل النتيجة عبر واتساب بالزر أعلاه لتصل إلى مصطفى.'; });
@@ -1129,7 +1283,7 @@
     document.getElementById('asApptNote').hidden=true;
     Array.prototype.forEach.call(box.querySelectorAll('.opt.sel'),function(b){b.classList.remove('sel');b.setAttribute('aria-checked','false');});
     document.getElementById('asResult').hidden=true;
-    document.getElementById('assessment').scrollIntoView({behavior:'smooth'});
+    renderQuestions(); document.getElementById('asBody').scrollIntoView({behavior:'smooth'});
   });
 
   /* Download the result as a formatted Arabic PDF.
@@ -1156,7 +1310,7 @@
     root.appendChild(head);
 
     var body=pdfEl('div','pdf-body');
-    body.appendChild(pdfEl('div','pdf-title','نتيجة التقييم التفاعلي المبدئية'));
+    body.appendChild(pdfEl('div','pdf-title',current.name+' — نتيجة مفصلة مبدئية ('+(current.domains.length*8)+' سؤالاً)'));
     var today='';
     try{ today=new Date().toLocaleDateString('ar-EG-u-ca-gregory',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
     catch(e){ today=new Date().toLocaleDateString(); }
@@ -1177,20 +1331,54 @@
     overall.appendChild(pdfEl('p',null,desc(r.overall)));
     body.appendChild(overall);
 
-    Object.keys(r.scores).forEach(function(k){
-      var pct=r.scores[k];
+    function pdfList(items){
+      var ul=pdfEl('ul');
+      items.forEach(function(t){ ul.appendChild(pdfEl('li',null,t)); });
+      return ul;
+    }
+    body.appendChild(pdfEl('div','pdf-h','ملخص حالة الطفل'));
+    var sumBox=pdfEl('div','pdf-box');
+    sumBox.appendChild(pdfEl('p',null,r.summary));
+    sumBox.appendChild(pdfList(r.patterns));
+    body.appendChild(sumBox);
+
+    body.appendChild(pdfEl('div','pdf-h','نقاط القوة'));
+    var strBox=pdfEl('div','pdf-box');
+    strBox.appendChild(pdfList(r.strengths.length
+      ? r.strengths.map(function(d){return d.name+': '+d.score+'%'+(d.strengths.length?' — أبرزها: '+d.strengths.slice(0,3).join('؛ '):'');})
+      : ['لا مجال وصل لحد نقطة القوة (75%) في هذا التقييم، وسيُبنى الشغل على أقرب المجالات وأكثرها قابلية للتقدم.']));
+    body.appendChild(strBox);
+
+    body.appendChild(pdfEl('div','pdf-h','المجالات المحتاجة شغل — مرتبة بالأولوية'));
+    var priBox=pdfEl('div','pdf-box');
+    priBox.appendChild(pdfList(r.priorities.length
+      ? r.priorities.map(function(d,i){return (i+1)+'. '+d.name+': '+d.score+'% ('+d.band+')';})
+      : ['لا مجالات محتاجة شغلاً عاجلاً في هذا التقييم المبدئي؛ الهدف تثبيت المهارات والبناء عليها.']));
+    body.appendChild(priBox);
+
+    body.appendChild(pdfEl('div','pdf-h','وصف كل مجال والأهداف المقترحة الأولية'));
+    r.details.forEach(function(d){
       var row=pdfEl('div','pdf-score');
       var headRow=pdfEl('div','pdf-score-head');
-      headRow.appendChild(pdfEl('span',null,k));
-      headRow.appendChild(pdfEl('span','pct',pct+'%'));
+      headRow.appendChild(pdfEl('span',null,d.name+' — '+d.band));
+      headRow.appendChild(pdfEl('span','pct',d.score+'%'));
       row.appendChild(headRow);
       var bar=pdfEl('div','pdf-bar');
-      var fill=pdfEl('i'); fill.style.width=pct+'%';
+      var fill=pdfEl('i'); fill.style.width=d.score+'%';
       bar.appendChild(fill); row.appendChild(bar);
-      row.appendChild(pdfEl('p',null,desc(pct)));
+      row.appendChild(pdfEl('p',null,d.description));
+      if(d.strengths.length) row.appendChild(pdfEl('p',null,'يحدث دائماً: '+d.strengths.join('؛ ')+'.'));
+      if(d.needs.length) row.appendChild(pdfEl('p',null,'نادراً أو لا يحدث ويحتاج متابعة: '+d.needs.join('؛ ')+'.'));
+      if(d.goals.length){
+        var g=pdfEl('div','pdf-goals');
+        g.appendChild(pdfEl('b',null,'أهداف مقترحة أولية لهذا المجال:'));
+        g.appendChild(pdfList(d.goals));
+        row.appendChild(g);
+      }
       body.appendChild(row);
     });
 
+    body.appendChild(pdfEl('div','pdf-h','توصية الخطة'));
     body.appendChild(pdfEl('div','pdf-reco',r.reco));
     if(lastAppointment) body.appendChild(pdfEl('div','pdf-appt',appointmentText()));
     body.appendChild(pdfEl('div','pdf-warn','تنبيه: هذه النتيجة مبدئية وإرشادية فقط وليست تشخيصاً، ولا تغني عن تقييم متخصص مباشر للطفل.'));
@@ -1262,7 +1450,7 @@
       document.getElementById('bkPhone').value=val('asPhone');
       document.getElementById('bkChild').value=val('asChild')+(val('asAge')?' — '+val('asAge'):'');
       document.getElementById('bkType').value='تقييم';
-      document.getElementById('bookTitle').textContent='احجز موعد تقييم بناءً على النتيجة';
+      document.getElementById('bookTitle').textContent='احجز موعداً بناءً على نتيجة '+current.name;
     } else {
       document.getElementById('bookTitle').textContent='تحديد موعد';
     }
@@ -1296,7 +1484,7 @@
     }
     var lines=[];
     if(fromResult&&lastResult){
-      lines.push(resultText('طلب حجز موعد تقييم بناءً على نتيجة التقييم التفاعلي',false));
+      lines.push(resultText('طلب حجز موعد بناءً على نتيجة '+current.name,false));
     } else {
       lines.push('طلب تحديد موعد');
       lines.push('ولي الأمر: '+parent);
@@ -1307,6 +1495,7 @@
     lines.push('اليوم المفضل: '+day);
     lines.push('الوقت المفضل: '+time);
     var payload={
+      assessment:(fromResult?current.name:''), assessmentId:(fromResult?current.id:''),
       parent:parent, phone:phone, child:child,
       age:(fromResult?val('asAge'):''),
       scores:(fromResult&&lastResult)?lastResult.scores:{},
