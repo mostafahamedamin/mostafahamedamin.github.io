@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="robots" content="noindex, nofollow" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -290,6 +291,26 @@ input[type=url],input[type=date]{width:100%;min-height:56px;padding:12px 16px;bo
       <div><h1>أهلاً مصطفى</h1><div class="muted small" id="adminDate"></div></div>
     </div>
     <button class="btn ghost small-btn" id="adminLogout" type="button">خروج</button>
+  </div>
+
+  <!-- ADMIN STUDENT NAV: visible only inside adminView after specialist login -->
+  <div class="card" id="adminStudentNav">
+    <h3>🧭 التنقل بين الطلاب</h3>
+    <p class="muted small">اختر أي طالب لفتح صفحته في وضع الأخصائي. القائمة دي للأخصائي فقط ولا تظهر لولي الأمر.</p>
+    <nav aria-label="التنقل بين صفحات الطلاب" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px">
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/khatuat-alamal.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">حسام أحمد</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/adi.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">عدي أنور</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/abdullah.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">عبدالله بشماخ</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/banama.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">مصطفى بانعمة</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/mohab.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">مهاب</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/mohamed-ramzy.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">محمد رمزي</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/osama.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">أسامة القرني</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/walid.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--blue);color:#fff;border:2px solid var(--blue)" aria-current="page">وليد كريري • الحالية</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/youssef.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">يوسف كريري</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/abdulhadi.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">عبدالهادي</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/adam.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">آدم</a>
+      <a class="admin-student-nav-link" href="https://mostafahamedamin.github.io/mosaad.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;background:var(--card);color:var(--blue);border:2px solid var(--blue)">مساعد</a>
+    </nav>
   </div>
 
   <div class="section-title"><span class="ic">📅</span><h2>جلساتي</h2></div>
@@ -1570,7 +1591,29 @@ try{
 }catch(e){}
 save();
 bindSoundTest();
-show("loginView");
+
+/* ADMIN STUDENT NAV INIT */
+try{
+  var sharedAdminPin = localStorage.getItem("khatuat-alamal-admin-pin");
+  if(!DB.adminPin && sharedAdminPin){ DB.adminPin = sharedAdminPin; save(); }
+  document.querySelectorAll(".admin-student-nav-link").forEach(function(a){
+    a.addEventListener("click", function(){
+      try{
+        if(DB.adminPin) localStorage.setItem("khatuat-alamal-admin-pin", DB.adminPin);
+        sessionStorage.setItem("khatuat-alamal-admin-nav", String(Date.now()));
+      }catch(e){}
+    });
+  });
+  var navAt = 0;
+  try{ navAt = parseInt(sessionStorage.getItem("khatuat-alamal-admin-nav") || "0", 10); }catch(e){}
+  if(DB.adminPin && navAt && (Date.now() - navAt) < 600000){
+    try{ sessionStorage.removeItem("khatuat-alamal-admin-nav"); }catch(e){}
+    session = { role:"admin" };
+    openAdmin();
+  } else {
+    show("loginView");
+  }
+}catch(e){ show("loginView"); }
 </script>
 </body>
 </html>
