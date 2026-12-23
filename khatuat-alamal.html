@@ -252,7 +252,7 @@ input[type=url],input[type=date]{width:100%;min-height:56px;padding:12px 16px;bo
 
   <div class="login-tabs" role="tablist">
     <button id="tabParent" class="on" type="button">👨‍👩‍👦 دخول ولي الأمر / الطفل</button>
-    <button id="tabAdmin" type="button">🧑‍🏫 دخول المعلم مصطفى فقط</button>
+    <button id="tabAdmin" type="button">🧑‍🏫 دخول الأخصائي مصطفى فقط</button>
   </div>
 
   <div class="card" id="parentLoginCard">
@@ -267,7 +267,7 @@ input[type=url],input[type=date]{width:100%;min-height:56px;padding:12px 16px;bo
   </div>
 
   <div class="card hidden" id="adminLoginCard">
-    <h2>دخول المعلم مصطفى</h2>
+    <h2>دخول الأخصائي مصطفى</h2>
     <p class="muted small" id="adminPinHint">اكتب رمز الأدمن الخاص بيك عشان تدير الأطفال والجلسات.</p>
     <label for="adminPin">رمز الأدمن (PIN)</label>
     <input id="adminPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
@@ -276,7 +276,7 @@ input[type=url],input[type=date]{width:100%;min-height:56px;padding:12px 16px;bo
       <input id="adminPin2" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
     </div>
     <div id="adminError" class="error hidden"></div>
-    <button class="btn big-cta" id="adminLoginBtn" type="button">دخول المعلم</button>
+    <button class="btn big-cta" id="adminLoginBtn" type="button">دخول الأخصائي</button>
   </div>
 
 <div class="card" style="text-align:center"><div style="font-weight:900;font-size:1.1rem">مصطفى حامد أمين</div><div class="muted small">أخصائي تخاطب</div><a class="btn" href="https://mostafahamedamin.github.io/" target="_blank" rel="noopener" style="margin-top:10px;min-height:60px">🌐 صفحة مصطفى حامد أمين المهنية</a></div>
@@ -351,7 +351,7 @@ input[type=url],input[type=date]{width:100%;min-height:56px;padding:12px 16px;bo
   </div>
 
   <div class="card hidden" id="adminNameCard">
-    <label for="editName" style="margin-top:0">✏️ اسم الطالب (للمعلم فقط) — يتغير في العنوان والتنبيهات والتقييم</label>
+    <label for="editName" style="margin-top:0">✏️ اسم الطالب (للأخصائي فقط) — يتغير في العنوان والتنبيهات والتقييم</label>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <input id="editName" type="text" style="flex:1;min-width:200px">
       <button class="btn small-btn" id="saveNameBtn" type="button" style="min-height:56px">حفظ الاسم</button>
@@ -633,7 +633,7 @@ function setLoginTab(admin){
       ? "دي أول مرة: اختر رمز أدمن خاص بيك (٤ أرقام أو أكثر) واحفظه، هتدخل بيه كل مرة."
       : "اكتب رمز الأدمن الخاص بيك عشان تدير الأطفال والجلسات.";
     $("adminPinConfirmWrap").classList.toggle("hidden", !first);
-    $("adminLoginBtn").textContent = first ? "حفظ الرمز والدخول" : "دخول المعلم";
+    $("adminLoginBtn").textContent = first ? "حفظ الرمز والدخول" : "دخول الأخصائي";
   }
 }
 $("tabParent").onclick = function(){ setLoginTab(false); };
@@ -882,7 +882,7 @@ function renderChildHead(){
   var kid=currentChild(), d=childData(kid.id);
   $("childTitle").textContent="🌟 خطوات الأمل";
   $("childSub").textContent = session.asAdmin
-    ? "صفحة الطالب التفاعلية — مصطفى حامد أمين، أخصائي تخاطب • صفحة "+kid.name+" (إنت داخل كمعلم)"
+    ? "صفحة الطالب التفاعلية — مصطفى حامد أمين، أخصائي تخاطب • صفحة "+kid.name+" (إنت داخل كأخصائي)"
     : "صفحة الطالب التفاعلية — مصطفى حامد أمين، أخصائي تخاطب • أهلاً "+firstName(kid.name)+"! يلا نشوف يومنا ونجمع نجوم.";
   $("starsPill").textContent="⭐ "+totalStars(kid);
   $("backToAdmin").classList.toggle("hidden", !session.asAdmin);
@@ -977,7 +977,7 @@ function todayHTML(kid){
     +'<p><b>هدف آخر جلسة:</b> '+esc(d.goals.last)+'</p>'
     +'<p><b>نتيجة آخر جلسة:</b> '+esc(d.goals.result)+'</p>';
   if(session.asAdmin){
-    html+='<label for="goalNext">تعديل هدف الجلسة القادمة (للمعلم)</label>'
+    html+='<label for="goalNext">تعديل هدف الجلسة القادمة (للأخصائي)</label>'
       +'<textarea id="goalNext" rows="2">'+esc(d.goals.next)+'</textarea>'
       +'<label for="goalLast">هدف آخر جلسة</label>'
       +'<textarea id="goalLast" rows="2">'+esc(d.goals.last)+'</textarea>'
@@ -1210,7 +1210,7 @@ function evalHTML(kid){
         +(t.lastDate?'<br><span class="muted small">آخر تدريب: '+esc(t.lastDate)+'</span>':'')+'</p>')
     +'<button class="btn pink small-btn" data-goto="training" type="button">'
     +(t.done?"العب تاني 🎮":(t.idx>0?"كمّل التدريب من مكانك ▶️":"ابدأ التدريب 🎮"))+'</button></div>';
-  if(session.asAdmin) html+='<p class="muted small">للمعلم: دوس على حالة أي مهارة عشان تغيّرها (أتقن ← أتقن بمساعدة ← تحت التدريب)، وتتحفظ لطفل ده بس.</p>';
+  if(session.asAdmin) html+='<p class="muted small">للأخصائي: دوس على حالة أي مهارة عشان تغيّرها (أتقن ← أتقن بمساعدة ← تحت التدريب)، وتتحفظ لطفل ده بس.</p>';
   html+=EVAL_GROUPS.map(function(g){
     return '<div class="card"><h3>'+esc(g[0])+'</h3>'+g[1].map(function(sk){
       var st=d.statuses[sk[0]]||sk[2];
@@ -1465,7 +1465,7 @@ function videosHTML(kid){
   var html=companionHTML("🎬 هنا فيديوهات أهداف "+esc(firstName(kid.name))+" الحقيقية من الجلسات، مرتبطة بكل هدف وبتاريخها.");
   html+='<div class="section-title"><span class="ic">🎬</span><h2>فيديوهات الأهداف — '+esc(kid.name)+'</h2></div>';
   if(session.asAdmin){
-    html+='<div class="card"><h3>➕ إضافة فيديو هدف (للمعلم مصطفى فقط)</h3>'
+    html+='<div class="card"><h3>➕ إضافة فيديو هدف (للأخصائي مصطفى فقط)</h3>'
       +'<div class="note">ارفع الفيديو على Google Drive واجعل الرابط «أي شخص لديه الرابط» ثم الصقه هنا، أو استخدم YouTube غير مدرج (Unlisted). لا تنشر فيديوهات الأطفال علناً أبداً. ولي الأمر هيشوف الفيديو على جهازه بالإنترنت بعد دخوله بحساب طفله.</div>'
       +'<label for="vidTitle">عنوان الفيديو</label><input id="vidTitle" type="text" placeholder="مثال: طلب مية بجملة كلمتين">'
       +'<label for="vidGoal">الهدف المرتبط</label><input id="vidGoal" type="text" placeholder="مثال: الطلب المستقل بجملة من كلمتين">'
@@ -1492,7 +1492,7 @@ function videoCardHTML(v,isLocal){
     +'<p class="muted small" style="margin:4px 0 12px">الهدف: <b>'+esc(v.goal||"—")+'</b>'
     +(v.date?' • 📅 '+esc(v.date):"")+(isLocal?' • محفوظ على الجهاز ده':'')+'</p>'
     +player
-    +(session.asAdmin?'<div style="margin-top:12px"><button class="btn ghost small-btn" data-del-video="'+esc(v.id)+'" data-local="'+(isLocal?1:0)+'" type="button">🗑️ حذف الفيديو (للمعلم)</button></div>':"")
+    +(session.asAdmin?'<div style="margin-top:12px"><button class="btn ghost small-btn" data-del-video="'+esc(v.id)+'" data-local="'+(isLocal?1:0)+'" type="button">🗑️ حذف الفيديو (للأخصائي)</button></div>':"")
     +'</div>';
 }
 function bindVideos(kid){
