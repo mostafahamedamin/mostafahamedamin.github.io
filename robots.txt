@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /khatuat-alamal.html
+Disallow: /adi.html
+Disallow: /abdullah.html
+Disallow: /banama.html
+Disallow: /mohab.html
+Disallow: /mohamed-ramzy.html
+Disallow: /osama.html
+Disallow: /walid.html
+Disallow: /youssef.html
+Disallow: /abdulhadi.html
+Disallow: /adam.html
+Disallow: /mosaad.html
+Disallow: /hussam-report-2026-12.pdf
+Sitemap: https://mostafahamedamin.github.io/sitemap.xml
