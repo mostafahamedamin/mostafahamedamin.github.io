@@ -313,6 +313,13 @@ input[type=url],input[type=date]{width:100%;min-height:56px;padding:12px 16px;bo
     </nav>
   </div>
 
+  <div class="card" id="adminProgressCard">
+    <h3>📊 نسبة إنجاز الطلاب</h3>
+    <p class="muted small">أنشطة يومية: ٥ أنشطة كل يوم، تتجدد بتاريخ اليوم وتتغير كل أسبوع حسب خطة كل طالب ومستواه.</p>
+    <div id="adminProgress"></div>
+    <p class="muted small" style="margin-top:10px">⚠️ النسبة محسوبة من التقدم المحفوظ على هذا الجهاز/المتصفح فقط، لأن الصفحات بلا خادم مزامنة؛ حلّ الطالب على جهاز آخر لن يظهر هنا حتى يُفتح من نفس الجهاز.</p>
+  </div>
+
   <div class="section-title"><span class="ic">📅</span><h2>جلساتي</h2></div>
   <div id="todaySessions"></div>
   <p class="muted small">عداد الجلسات شهري ويزيد بزر «جلسة تمت». مهاب وعبدالله بشماخ أسبوعيان، فلا يدخلان العدّ الشهري (لهما عدّ أسبوعي منفصل).</p>
@@ -416,6 +423,7 @@ function childData(id){
   if(!d.progress) d.progress = {};
   if(!d.seq) d.seq = {};
   if(!d.skillResults) d.skillResults = {};
+  if(!d.dailyLog) d.dailyLog = {};
   if(!d.videos) d.videos = [];
   if(!d.awarded) d.awarded = {};
   if(typeof d.extraStars!=="number") d.extraStars = 0;
@@ -594,6 +602,143 @@ function recordSkill(kid,skillId,ok){
   else if(r.correct===0) d.statuses[skillId]="train";
 }
 
+/* ===== daily activities + completion percentage (all students) ===== */
+var STUDENT_REGISTRY=[
+ {name:"حسام أحمد",key:"mostafa-student-page-v1",id:"c-hussam",url:"https://mostafahamedamin.github.io/khatuat-alamal.html"},
+ {name:"عدي أنور",key:"khatuat-alamal-adi-v1",id:"c-adi",url:"https://mostafahamedamin.github.io/adi.html"},
+ {name:"عبدالله بشماخ",key:"khatuat-alamal-abdullah-v1",id:"c-abdullah",url:"https://mostafahamedamin.github.io/abdullah.html"},
+ {name:"مصطفى بانعمة",key:"khatuat-alamal-banama-v1",id:"c-banama",url:"https://mostafahamedamin.github.io/banama.html"},
+ {name:"مهاب",key:"khatuat-alamal-mohab-v1",id:"c-mohab",url:"https://mostafahamedamin.github.io/mohab.html"},
+ {name:"محمد رمزي",key:"khatuat-alamal-mohamed-v1",id:"c-mohamed",url:"https://mostafahamedamin.github.io/mohamed-ramzy.html"},
+ {name:"أسامة القرني",key:"khatuat-alamal-osama-v1",id:"c-osama",url:"https://mostafahamedamin.github.io/osama.html"},
+ {name:"وليد كريري",key:"khatuat-alamal-walid-v1",id:"c-walid",url:"https://mostafahamedamin.github.io/walid.html"},
+ {name:"يوسف كريري",key:"khatuat-alamal-youssef-v1",id:"c-youssef",url:"https://mostafahamedamin.github.io/youssef.html"},
+ {name:"عبدالهادي",key:"khatuat-alamal-abdulhadi-v1",id:"c-abdulhadi",url:"https://mostafahamedamin.github.io/abdulhadi.html"},
+ {name:"آدم",key:"khatuat-alamal-adam-v1",id:"c-adam",url:"https://mostafahamedamin.github.io/adam.html"},
+ {name:"مساعد",key:"khatuat-alamal-mosaad-v1",id:"c-mosaad",url:"https://mostafahamedamin.github.io/mosaad.html"}
+];
+var DAILY_TARGET=5;
+function dateKeyFor(d){ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function dailyLogEntry(d,key){
+  if(!d.dailyLog) d.dailyLog={};
+  if(!d.dailyLog[key]) d.dailyLog[key]={entered:0,attempts:0,correct:0,stars:0,done:[]};
+  var log=d.dailyLog[key];
+  if(!log.done) log.done=[];
+  return log;
+}
+function logEntry(kid){
+  var d=childData(kid.id), key=dateKeyFor(new Date());
+  dailyLogEntry(d,key).entered++;
+  d.lastEntry=key;
+}
+function activityId(act,prefix){ return prefix+"|"+(act.prompt||"")+"|"+(act.correct||""); }
+function recordDaily(kid,id,ok){
+  var d=childData(kid.id), log=dailyLogEntry(d,dateKeyFor(new Date()));
+  log.attempts++;
+  if(ok){
+    log.correct++;
+    if(log.done.indexOf(id)<0){ log.done.push(id); log.stars++; return true; }
+  }
+  return false;
+}
+function hashSeed(str){
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+  return h>>>0;
+}
+function seededRandom(seed){
+  var a=seed>>>0;
+  return function(){
+    a|=0; a=a+0x6D2B79F5|0;
+    var t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+function isAcademicPage(){ return /banama|walid|abdulhadi|adam|abdullah/.test(KEY); }
+function getDailyActivities(date){
+  date=date||new Date();
+  var bank=[], seen={};
+  function add(list){
+    (list||[]).forEach(function(act){
+      var id=activityId(act,"bank");
+      if(!seen[id]){ seen[id]=1; bank.push(act); }
+    });
+  }
+  add(ACTIVITIES);
+  if(typeof SECTION_ACTIVITIES!=="undefined"){
+    if(isAcademicPage()){ add(SECTION_ACTIVITIES.academic); add(SECTION_ACTIVITIES.speech); }
+    else { add(SECTION_ACTIVITIES.dev); add(SECTION_ACTIVITIES.academic); add(SECTION_ACTIVITIES.speech); }
+  }
+  var monday=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  var offset=(monday.getDay()+6)%7;
+  monday.setDate(monday.getDate()-offset);
+  var rand=seededRandom(hashSeed(KEY+"|week|"+dateKeyFor(monday)));
+  var shuffled=bank.slice();
+  for(var i=shuffled.length-1;i>0;i--){
+    var j=Math.floor(rand()*(i+1)), tmp=shuffled[i]; shuffled[i]=shuffled[j]; shuffled[j]=tmp;
+  }
+  var start=bank.length?(offset*DAILY_TARGET)%bank.length:0, out=[];
+  for(var n=0;n<Math.min(DAILY_TARGET,bank.length);n++) out.push(shuffled[(start+n)%bank.length]);
+  return out;
+}
+function dailyState(kid){
+  var t=childData(kid.id).training, key=dateKeyFor(new Date());
+  if(t.dailyDate!==key){ t.dailyDate=key; t.dailyIdx=0; t.done=false; }
+  if(typeof t.dailyIdx!=="number") t.dailyIdx=0;
+  return t;
+}
+function progressSummary(data,now){
+  data=data||{}; now=now||new Date();
+  var logs=data.dailyLog||{}, today=logs[dateKeyFor(now)]||{entered:0,attempts:0,correct:0,stars:0,done:[]};
+  var todayDone=(today.done||[]).length, weekDone=0, lastEntry=data.lastEntry||"";
+  for(var i=0;i<7;i++){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+    var log=logs[dateKeyFor(d)];
+    if(log) weekDone+=(log.done||[]).length;
+  }
+  Object.keys(logs).forEach(function(k){
+    if((logs[k].entered||logs[k].attempts) && k>lastEntry) lastEntry=k;
+  });
+  var t=data.training||{}, correct=t.correct||0, attempts=t.attempts||0;
+  var progress=data.progress||{};
+  Object.keys(progress).forEach(function(k){
+    correct+=progress[k].correct||0;
+    attempts+=progress[k].attempts||0;
+  });
+  return {
+    enteredToday:!!today.entered, todayDone:todayDone,
+    todayPct:Math.min(100,Math.round(todayDone/DAILY_TARGET*100)),
+    weekDone:weekDone, weekPct:Math.min(100,Math.round(weekDone/(DAILY_TARGET*7)*100)),
+    stars:(t.stars||0)+(data.extraStars||0), correct:correct, attempts:attempts,
+    lastEntry:lastEntry
+  };
+}
+function renderAdminProgress(){
+  var box=$("adminProgress"); if(!box) return;
+  box.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'
+    +STUDENT_REGISTRY.map(function(reg){
+      var data=null;
+      if(reg.key===KEY){ data=DB.childData[reg.id]; }
+      else {
+        try{
+          var raw=localStorage.getItem(reg.key);
+          if(raw){ var parsed=JSON.parse(raw); data=parsed&&parsed.childData?parsed.childData[reg.id]:null; }
+        }catch(e){}
+      }
+      var s=progressSummary(data);
+      var status=s.enteredToday?"دخل اليوم ✅":(s.lastEntry?"آخر دخول: "+esc(s.lastEntry):"لم يدخل على هذا الجهاز بعد");
+      return '<div style="border:2px solid var(--border,#d7e3f4);border-radius:16px;padding:12px;background:var(--card)">'
+        +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(reg.name)+'</b>'
+        +'<span style="font-size:1.35rem;font-weight:900;color:var(--blue)">'+s.todayPct+'٪</span></div>'
+        +'<div class="progress" style="margin:8px 0"><i style="width:'+s.todayPct+'%"></i></div>'
+        +'<div class="small">أنشطة اليوم: <b>'+s.todayDone+' من '+DAILY_TARGET+'</b> • الأسبوع: <b>'+s.weekDone+' من '+(DAILY_TARGET*7)+' ('+s.weekPct+'٪)</b></div>'
+        +'<div class="small muted">⭐ '+s.stars+' نجمة • صح '+s.correct+' من '+s.attempts+' محاولة<br>'+status+'</div>'
+        +'</div>';
+    }).join("")+'</div>';
+}
+window.__khatuatDaily={getDailyActivities:getDailyActivities,progressSummary:progressSummary,recordDaily:recordDaily,dateKeyFor:dateKeyFor,DAILY_TARGET:DAILY_TARGET};
+
 /* ================= login ================= */
 function setLoginTab(admin){
   $("tabParent").classList.toggle("on", !admin);
@@ -661,6 +806,7 @@ function openAdmin(){
   $("adminDate").textContent = DAY_NAMES[today]+" "+now.getDate()+"/"+(now.getMonth()+1)+"/"+now.getFullYear()
     +" — جلساتك والعدّ الشهري فوق، والأطفال تحت.";
   renderReportOptions();
+  renderAdminProgress();
   var todays = SCHEDULE.filter(function(s){ return s.days.indexOf(today)>=0; });
   $("todaySessions").innerHTML = todays.length
     ? '<div class="alert now-a">📌 جلسات اليوم ('+DAY_NAMES[today]+'): '
@@ -840,6 +986,7 @@ var TABS = [
 ];
 function openChild(){
   var kid=currentChild(); if(!kid){ show("loginView"); return; }
+  if(!session.asAdmin){ logEntry(kid); save(); }
   show("childView");
   currentTab="today"; trainState={step:0,locked:false,started:false};
   renderChildHead();
@@ -1111,6 +1258,7 @@ function bindActivity(kid,key){
         if(act.kind==="request"){ var w2=$("actWord2"); w2.textContent=word; w2.classList.add("filled"); }
         var firstTry = pr.attempts<=pr.correct+1;
         pr.correct++; pr.stars++;
+        recordDaily(kid,activityId(act,"section-"+key),true);
         awardStar(kid,"act-"+key+"-"+pr.idx);
         recordSkill(kid,act.skill,true);
         pr.idx++;
@@ -1131,6 +1279,7 @@ function bindActivity(kid,key){
         setTimeout(function(){ renderTab(); },2600);
       } else {
         btn.classList.add("wrong"); beep(false);
+        recordDaily(kid,activityId(act,"section-"+key),false);
         recordSkill(kid,act.skill,false); save();
         $("actFeedback").innerHTML='اقتربت! حاول مرة أخرى 💪<span class="hint">تلميح: '+esc(act.hint)+'</span>';
         speakParts(["اقتربت! حاول مرة أخرى", act.hint]);
@@ -1180,20 +1329,20 @@ function evalHTML(kid){
 
 /* ================= training ================= */
 function trainingHTML(kid){
-  var d=childData(kid.id), t=d.training;
-  if(t.done){
-    return companionHTML("رائع يا "+esc(firstName(kid.name))+"! أنهيت التدريب كله 🎉")
+  var d=childData(kid.id), t=dailyState(kid), daily=getDailyActivities();
+  if(t.dailyIdx>=daily.length){
+    return companionHTML("رائع يا "+esc(firstName(kid.name))+"! أنهيت أنشطة اليوم كلها 🎉")
       +'<div class="card" style="text-align:center"><div style="font-size:4rem">🏆</div>'
       +'<h2>أنت بطل يا '+esc(firstName(kid.name))+'!</h2>'
-      +'<p>جمعت <b>⭐ '+t.stars+' نجمة</b> وخلّصت أنشطة التدريب كلها.</p>'
-      +'<button class="btn pink big-cta" id="trainRestart" type="button">العب من البداية مرة أخرى 🎮</button></div>';
+      +'<p>جمعت <b>⭐ '+t.stars+' نجمة</b> وخلّصت أنشطة اليوم الخمسة. نسبة إنجاز اليوم ١٠٠٪.</p>'
+      +'<button class="btn pink big-cta" id="trainRestart" type="button">العب أنشطة اليوم مرة أخرى 🎮</button></div>';
   }
-  var act=ACTIVITIES[t.idx];
-  var pct=Math.round(t.idx/ACTIVITIES.length*100);
-  var html='<div class="train-head"><h2>🎮 التدريب التفاعلي</h2>'
+  var act=daily[t.dailyIdx];
+  var pct=Math.round(t.dailyIdx/daily.length*100);
+  var html='<div class="train-head"><h2>🎮 أنشطة اليوم</h2>'
     +'<span class="stars-pill">⭐ '+t.stars+'</span></div>'
-    +'<p class="muted small">النشاط '+(t.idx+1)+' من '+ACTIVITIES.length
-    +' — تقدر تلعب بنفسك، ولو وقفت سنكمل من نفس المكان.</p>'
+    +'<p class="muted small">نشاط اليوم '+(t.dailyIdx+1)+' من '+daily.length
+    +' — أنشطة اليوم تتجدد كل يوم وتتغير كل أسبوع حسب خطتك، ولو وقفت سنكمل من نفس المكان.</p>'
     +'<div class="progress"><i style="width:'+pct+'%"></i></div>'
     +companionHTML(esc(act.prompt))
     +'<div style="text-align:center;margin-top:10px">'
@@ -1307,15 +1456,15 @@ function bindSoundTest(){
 }
 
 function bindTraining(kid){
-  var d=childData(kid.id), t=d.training;
+  var d=childData(kid.id), t=dailyState(kid), daily=getDailyActivities();
   trainState={step:0,locked:false,started:true};
   var restart=function(){
-    t.idx=0; t.stars=0; t.correct=0; t.attempts=0; t.done=false; save();
+    t.dailyIdx=0; t.done=false; save();
     renderChildHead(); renderTab();
   };
   var r1=$("trainRestart"); if(r1) r1.onclick=restart;
-  if(t.done) return;
-  var act=ACTIVITIES[t.idx];
+  if(t.dailyIdx>=daily.length) return;
+  var act=daily[t.dailyIdx];
   $("speakBtn").onclick=function(){ speak(act.prompt); };
   $("trainPause").onclick=function(){
     save(); toast("وقفنا عند النشاط "+(t.idx+1)+" — سنكمل من هنا المرة الجاية ⏸️");
@@ -1345,11 +1494,13 @@ function bindTraining(kid){
         if(act.kind==="request"){
           var w2=$("word2"); w2.textContent=word; w2.classList.add("filled");
         }
-        t.stars++; t.correct++; t.idx++;
-        recordSkill(kid, act.kind==="request"?"exp-req":"exp-name", true);
+        var firstDaily=recordDaily(kid,activityId(act,"daily"),true);
+        if(firstDaily){ t.stars++; t.correct++; }
+        t.dailyIdx++; t.idx=Math.min(ACTIVITIES.length,(t.idx||0)+(firstDaily?1:0));
+        recordSkill(kid, act.skill||(act.kind==="request"?"exp-req":"exp-name"), true);
         var now=new Date();
         t.lastDate=now.getDate()+"/"+(now.getMonth()+1)+"/"+now.getFullYear();
-        if(t.idx>=ACTIVITIES.length){
+        if(t.dailyIdx>=daily.length){
           t.done=true;
           var done=(d.doneSlots[todayKey()]||[]);
           if(done.indexOf("training")<0){ done.push("training"); d.doneSlots[todayKey()]=done; }
@@ -1369,7 +1520,8 @@ function bindTraining(kid){
         setTimeout(function(){ renderTab(); },2600);
       } else {
         btn.classList.add("wrong"); beep(false);
-        recordSkill(kid, act.kind==="request"?"exp-req":"exp-name", false); save();
+        recordDaily(kid,activityId(act,"daily"),false);
+        recordSkill(kid, act.skill||(act.kind==="request"?"exp-req":"exp-name"), false); save();
         $("feedback").innerHTML='اقتربت! حاول مرة أخرى 💪<span class="hint">تلميح: '+esc(act.hint)+'</span>';
         speakParts(["اقتربت! حاول مرة أخرى", act.hint]);
         setTimeout(function(){ btn.classList.remove("wrong"); },500);
